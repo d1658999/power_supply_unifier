@@ -1,17 +1,75 @@
 from typing import List, Optional
 from src.psu_unifier.drivers.interface import IPowerSupply
 from src.psu_unifier.models.entities import DeviceModel
+from src.psu_unifier.services.scanner import GPIBScanner
 import logging
+import pyvisa
 
 class ConnectionManager:
     def __init__(self):
         self.logger = logging.getLogger(__name__)
         self._driver: Optional[IPowerSupply] = None
+        self._scanner = GPIBScanner()
 
     def scan_devices(self) -> List[str]:
         """Return list of available VISA resources."""
-        # Placeholder for Phase 6
-        return []
+        return self._scanner.scan()
+
+    def find_and_connect(self, model: DeviceModel) -> IPowerSupply:
+        """
+        Automatically find and connect to the specified model.
+        """
+        self.logger.info(f"Attempting auto-connect for {model.value}")
+
+        # Special handling for VirtualPS
+        if model == DeviceModel.VIRTUAL:
+            return self.connect(model, "VIRTUAL")
+
+        # Scan for devices
+        resources = self.scan_devices()
+        self.logger.info(f"Found resources: {resources}")
+
+        if not resources:
+            raise Exception("No GPIB devices found")
+
+        # Try to connect to each and identify
+        # Note: This is a simplified identification strategy. 
+        # Ideally we query *IDN? and check against model strings.
+        
+        for resource in resources:
+            try:
+                # For now, we just connect to the first one if we can't verify ID
+                # or we assume the user has only one device of the type connected.
+                # Real implementation would open, query *IDN?, close if mismatch.
+                
+                # Let's try to query IDN
+                rm = pyvisa.ResourceManager()
+                try:
+                    inst = rm.open_resource(resource)
+                    idn = inst.query("*IDN?")
+                    inst.close()
+                    self.logger.info(f"Resource {resource} IDN: {idn.strip()}")
+                    
+                    # Simple substring match
+                    # Model value might correspond to IDN response substring
+                    # E.g. E3642A -> "E3642A"
+                    model_key = model.value.replace("PPT-1830", "PPT1830") # Handle PPT mismatch if any
+                    
+                    if model_key in idn:
+                         self.logger.info(f"Match found: {resource}")
+                         return self.connect(model, resource)
+                    
+                except Exception as e:
+                    self.logger.warning(f"Failed to query {resource}: {e}")
+                    continue
+
+            except Exception as e:
+                 self.logger.error(f"Error checking {resource}: {e}")
+
+        # Fallback: If we found resources but couldn't match ID (maybe old device?), 
+        # or if we want to be aggressive, we could try the first one?
+        # For safety, we raise exception if no explicit match.
+        raise Exception(f"Could not find device matching {model.value}")
 
     def connect(self, model: DeviceModel, resource: str) -> IPowerSupply:
         """Factory method to return the correct driver instance."""

@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import logging
 import queue
+import threading
 from src.psu_unifier.services.connection_manager import ConnectionManager
 from src.psu_unifier.models.entities import DeviceModel
 from src.psu_unifier.gui.components.single_channel import SingleChannelControl
@@ -55,16 +56,13 @@ class MainWindow:
         self.model_combo.grid(row=0, column=1, padx=5)
         self.model_combo.current(0)
         
-        ttk.Label(self.config_frame, text="Address:").grid(row=0, column=2, padx=5)
-        self.address_var = tk.StringVar()
-        self.address_entry = ttk.Entry(self.config_frame, textvariable=self.address_var, width=20)
-        self.address_entry.grid(row=0, column=3, padx=5)
+        # Removed Address Entry for Auto-Connect logic
         
         self.connect_btn = ttk.Button(self.config_frame, text="Connect", command=self.toggle_connection)
-        self.connect_btn.grid(row=0, column=4, padx=5)
+        self.connect_btn.grid(row=0, column=2, padx=5)
         
         self.output_btn = ttk.Button(self.config_frame, text="Output ON", command=self.toggle_output, state=tk.DISABLED)
-        self.output_btn.grid(row=0, column=5, padx=5)
+        self.output_btn.grid(row=0, column=3, padx=5)
 
     def toggle_connection(self):
         if self.connection_manager._driver:
@@ -76,20 +74,35 @@ class MainWindow:
             self.clear_controls()
             self.status_var.set("Disconnected")
         else:
-            # Connect
+            # Connect (Auto)
             model_str = self.model_var.get()
-            resource = self.address_var.get()
-            try:
-                model = DeviceModel(model_str)
-                driver = self.connection_manager.connect(model, resource)
-                self.status_var.set(f"Connected to {model_str}")
-                self.connect_btn.config(text="Disconnect")
-                self.output_btn.config(state=tk.NORMAL)
-                self.create_controls(driver)
-                self.polling_service.start()
-            except Exception as e:
-                messagebox.showerror("Connection Error", str(e))
-                self.status_var.set("Connection Failed")
+            
+            # Run connection in a thread to avoid freezing UI during scan
+            self.status_var.set("Scanning...")
+            self.connect_btn.config(state=tk.DISABLED)
+            threading.Thread(target=self._async_connect, args=(model_str,), daemon=True).start()
+
+    def _async_connect(self, model_str):
+        try:
+            model = DeviceModel(model_str)
+            driver = self.connection_manager.find_and_connect(model)
+            
+            # Update UI on main thread
+            self.root.after(0, lambda: self._on_connect_success(model_str, driver))
+        except Exception as e:
+            self.root.after(0, lambda: self._on_connect_error(str(e)))
+
+    def _on_connect_success(self, model_str, driver):
+        self.status_var.set(f"Connected to {model_str}")
+        self.connect_btn.config(text="Disconnect", state=tk.NORMAL)
+        self.output_btn.config(state=tk.NORMAL)
+        self.create_controls(driver)
+        self.polling_service.start()
+
+    def _on_connect_error(self, error_msg):
+        messagebox.showerror("Connection Error", error_msg)
+        self.status_var.set("Connection Failed")
+        self.connect_btn.config(state=tk.NORMAL)
 
     def create_controls(self, driver):
         self.clear_controls()
