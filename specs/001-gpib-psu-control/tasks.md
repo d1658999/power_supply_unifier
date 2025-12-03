@@ -13,11 +13,11 @@ description: "Task list for GPIB Power Supply Control GUI"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project directory structure (src, tests, gui, drivers, models) in src/psu_unifier/
-- [ ] T002 Create requirements.txt including pyvisa, pyvisa-py, pytest, pyinstaller in requirements.txt
-- [ ] T003 Create basic README.md with setup instructions in README.md
-- [ ] T004 [P] Configure pytest in pyproject.toml or pytest.ini
-- [ ] T005 Create main application entry point stub in src/psu_unifier/main.py
+- [x] T001 Create project directory structure (src, tests, gui, drivers, models) in src/psu_unifier/
+- [x] T002 Create requirements.txt including pyvisa, pyvisa-py, pytest, pyinstaller in requirements.txt
+- [x] T003 Create basic README.md with setup instructions in README.md
+- [x] T004 [P] Configure pytest in pyproject.toml or pytest.ini
+- [x] T005 Create main application entry point stub in src/psu_unifier/main.py
 
 ---
 
@@ -25,12 +25,12 @@ description: "Task list for GPIB Power Supply Control GUI"
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T006 Create Data Models (DeviceModel, ChannelState, InstrumentConfig) in src/psu_unifier/models/entities.py
-- [ ] T007 Define IPowerSupply and ChannelInfo interfaces in src/psu_unifier/drivers/interface.py
-- [ ] T008 [P] Implement ConnectionManager skeleton in src/psu_unifier/services/connection_manager.py
-- [ ] T009 [P] Setup Tkinter main window skeleton in src/psu_unifier/gui/main_window.py
-- [ ] T010 Setup basic logging configuration in src/psu_unifier/utils/logger.py
-- [ ] T011 Implement State Management (AppState singleton) in src/psu_unifier/models/state.py
+- [x] T006 Create Data Models (DeviceModel, ChannelState, InstrumentConfig) in src/psu_unifier/models/entities.py
+- [x] T007 Define IPowerSupply and ChannelInfo interfaces in src/psu_unifier/drivers/interface.py
+- [x] T008 [P] Implement ConnectionManager skeleton in src/psu_unifier/services/connection_manager.py
+- [x] T009 [P] Setup Tkinter main window skeleton in src/psu_unifier/gui/main_window.py
+- [x] T010 Setup basic logging configuration in src/psu_unifier/utils/logger.py
+- [x] T011 Implement State Management (AppState singleton) in src/psu_unifier/models/state.py
 
 ---
 
@@ -41,16 +41,16 @@ description: "Task list for GPIB Power Supply Control GUI"
 **Independent Test**: Select E3642A (or mock), set voltage 5V, verify output.
 
 ### Tests for User Story 1
-- [ ] T012 [P] [US1] Create unit tests for E3642A driver logic in tests/unit/test_e3642a.py
-- [ ] T013 [P] [US1] Create integration test for single channel GUI flow in tests/integration/test_single_channel_flow.py
+- [x] T012 [P] [US1] Create unit tests for E3642A driver logic in tests/unit/test_e3642a.py
+- [x] T013 [P] [US1] Create integration test for single channel GUI flow in tests/integration/test_single_channel_flow.py
 
 ### Implementation for User Story 1
-- [ ] T014 [P] [US1] Implement E3642ADriver (IPowerSupply) in src/psu_unifier/drivers/e3642a.py
-- [ ] T015 [US1] Update ConnectionManager to support E3642A instantiation in src/psu_unifier/services/connection_manager.py
-- [ ] T016 [P] [US1] Create SingleChannelControl UI component in src/psu_unifier/gui/components/single_channel.py
-- [ ] T017 [US1] Integrate ConnectionManager with GUI Main Window in src/psu_unifier/gui/main_window.py
-- [ ] T018 [US1] Implement polling loop (threading + queue) for voltage/current updates in src/psu_unifier/services/polling.py
-- [ ] T019 [US1] Connect GUI events (Set V/I, Toggle Output) to Driver methods in src/psu_unifier/gui/main_window.py
+- [x] T014 [P] [US1] Implement E3642ADriver (IPowerSupply) in src/psu_unifier/drivers/e3642a.py
+- [x] T015 [US1] Update ConnectionManager to support E3642A instantiation in src/psu_unifier/services/connection_manager.py
+- [x] T016 [P] [US1] Create SingleChannelControl UI component in src/psu_unifier/gui/components/single_channel.py
+- [x] T017 [US1] Integrate ConnectionManager with GUI Main Window in src/psu_unifier/gui/main_window.py
+- [x] T018 [US1] Implement polling loop (threading + queue) for voltage/current updates in src/psu_unifier/services/polling.py
+- [x] T019 [US1] Connect GUI events (Set V/I, Toggle Output) to Driver methods in src/psu_unifier/gui/main_window.py
 
 ---
 
@@ -60,16 +60,13 @@ description: "Task list for GPIB Power Supply Control GUI"
 
 **Independent Test**: Select E3631A, verify 3 channel controls appear and work independently.
 
-### Tests for User Story 2
-- [ ] T020 [P] [US2] Create unit tests for E3631A driver logic in tests/unit/test_e3631a.py
-- [ ] T021 [P] [US2] Create UI test for dynamic channel generation in tests/unit/test_gui_generation.py
-
-### Implementation for User Story 2
-- [ ] T022 [P] [US2] Implement E3631ADriver (IPowerSupply) in src/psu_unifier/drivers/e3631a.py
-- [ ] T023 [P] [US2] Implement PPT1830Driver and E36313ADriver (similar multi-channel) in src/psu_unifier/drivers/other_drivers.py
-- [ ] T024 [US2] Update ConnectionManager to support new multi-channel drivers in src/psu_unifier/services/connection_manager.py
-- [ ] T025 [P] [US2] Refactor GUI to dynamically create ChannelControl widgets based on driver.get_channels() in src/psu_unifier/gui/main_window.py
-- [ ] T026 [US2] Ensure polling loop handles multiple channels per device in src/psu_unifier/services/polling.py
+- [x] T020 [P] [US2] Create unit tests for E3631A driver logic in tests/unit/test_e3631a.py
+- [x] T021 [P] [US2] Create UI test for dynamic channel generation in tests/unit/test_gui_generation.py
+- [x] T022 [P] [US2] Implement E3631ADriver (IPowerSupply) in src/psu_unifier/drivers/e3631a.py
+- [x] T023 [P] [US2] Implement PPT1830Driver and E36313ADriver (similar multi-channel) in src/psu_unifier/drivers/other_drivers.py
+- [x] T024 [US2] Update ConnectionManager to support new multi-channel drivers in src/psu_unifier/services/connection_manager.py
+- [x] T025 [P] [US2] Refactor GUI to dynamically create ChannelControl widgets based on driver.get_channels() in src/psu_unifier/gui/main_window.py
+- [x] T026 [US2] Ensure polling loop handles multiple channels per device in src/psu_unifier/services/polling.py
 
 ---
 
@@ -79,13 +76,10 @@ description: "Task list for GPIB Power Supply Control GUI"
 
 **Independent Test**: Select VirtualPS, perform all actions, verify no errors and correct simulated readbacks.
 
-### Tests for User Story 3
-- [ ] T027 [P] [US3] Create unit tests for VirtualDriver logic in tests/unit/test_virtual_driver.py
-
-### Implementation for User Story 3
-- [ ] T028 [P] [US3] Implement VirtualDriver (IPowerSupply) with internal state simulation in src/psu_unifier/drivers/virtual.py
-- [ ] T029 [US3] Update ConnectionManager to return VirtualDriver when "VirtualPS" selected in src/psu_unifier/services/connection_manager.py
-- [ ] T030 [US3] Add "VirtualPS" to DeviceModel enum and GUI dropdown if not present in src/psu_unifier/models/entities.py
+- [x] T027 [P] [US3] Create unit tests for VirtualDriver logic in tests/unit/test_virtual_driver.py
+- [x] T028 [P] [US3] Implement VirtualDriver (IPowerSupply) with internal state simulation in src/psu_unifier/drivers/virtual.py
+- [x] T029 [US3] Update ConnectionManager to return VirtualDriver when "VirtualPS" selected in src/psu_unifier/services/connection_manager.py
+- [x] T030 [US3] Add "VirtualPS" to DeviceModel enum and GUI dropdown if not present in src/psu_unifier/models/entities.py
 
 ---
 
@@ -93,11 +87,11 @@ description: "Task list for GPIB Power Supply Control GUI"
 
 **Purpose**: Packaging and final refinements
 
-- [ ] T031 [P] Implement GPIB Address Scanning logic (mockable) in src/psu_unifier/services/scanner.py
-- [ ] T032 Implement Error Handling (Connection Lost popup) in src/psu_unifier/gui/utils.py
-- [ ] T033 Create PyInstaller spec file for single-file executable in gpib_controller.spec
-- [ ] T034 Create build script (shell/batch) for generating .exe in scripts/build.sh
-- [ ] T035 Update Quickstart with Windows build instructions in specs/001-gpib-psu-control/quickstart.md
+- [x] T031 [P] Implement GPIB Address Scanning logic (mockable) in src/psu_unifier/services/scanner.py
+- [x] T032 Implement Error Handling (Connection Lost popup) in src/psu_unifier/gui/utils.py
+- [x] T033 Create PyInstaller spec file for single-file executable in gpib_controller.spec
+- [x] T034 Create build script (shell/batch) for generating .exe in scripts/build.sh
+- [x] T035 Update Quickstart with Windows build instructions in specs/001-gpib-psu-control/quickstart.md
 
 ---
 
